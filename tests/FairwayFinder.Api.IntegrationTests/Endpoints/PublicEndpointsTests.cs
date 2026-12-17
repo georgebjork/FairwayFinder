@@ -37,7 +37,10 @@ public class PublicEndpointsTests(ApiFactory factory) : ApiTestBase(factory)
 
         await AssertStatusAsync(HttpStatusCode.OK, response);
         Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
-        Assert.Contains(TestSettings.AppInstallUrl, await response.Content.ReadAsStringAsync());
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains(TestSettings.AppInstallUrl, html);
+        Assert.Contains("Parsec Golf", html);
+        Assert.DoesNotContain("FairwayFinder", html);
     }
 
     [Fact]

@@ -185,9 +185,9 @@ Configuration comes from `appsettings.json`, `appsettings.{Environment}.json`, u
 | `Apns:P8Contents` | Same | Startup | empty | The `.p8` key text |
 | `Apns:UseSandbox` | `PushNotificationService` | No | `false` in both `appsettings.json` files; `true` in both Development files | Sends to APNs' development server. Only Development uses it; App Store / TestFlight builds need the production server |
 | `Resend:ApiKey` | `ResendEmailSender` (non-Development); both `Program.cs` | Startup (outside Development) | empty | Placeholder in both `appsettings.json` files; production must set `Resend__ApiKey` on both hosts. The AppHost passes it only to Admin, which is fine because Aspire runs in Development |
-| `Invites:RegistrationUrlBase` | `UserInvitationService` | No | `https://api.fairwayfinder.pro/register` (code fallback `https://fairwayfinder.pro/register`) | Invite link base |
+| `Invites:RegistrationUrlBase` | `UserInvitationService` | No | `https://api.parsecgolf.com/register` | Invite link base |
 | `Invites:AppInstallUrl` | `UserInvitationService`; Api landing pages | No | TestFlight join link | Shown in invite emails and on `/register`, `/reset-password` |
-| `Auth:PasswordResetUrlBase` | `PasswordResetService` | No | `https://api.fairwayfinder.pro/reset-password` | Reset link base |
+| `Auth:PasswordResetUrlBase` | `PasswordResetService` | No | `https://api.parsecgolf.com/reset-password` | Reset link base |
 | `RequestLogging:Enabled` | `RequestLoggingMiddleware` | No | `true` | Api only. Tests set it `false` |
 | `RequestLogging:RetentionDays` | `RequestLogPurgeService` | No | 30 | |
 | `RequestLogging:ExcludedPathPrefixes` | `RequestLoggingMiddleware`; ServiceDefaults (both hosts) | No | health, docs, `/.well-known`, `/register`, `/reset-password` | Also excludes from traces and the request summary log |

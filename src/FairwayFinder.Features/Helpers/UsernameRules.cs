@@ -24,7 +24,7 @@ public static partial class UsernameRules
     public static readonly IReadOnlySet<string> Reserved = new HashSet<string>(StringComparer.Ordinal)
     {
         "admin", "administrator", "api", "fairwayfinder", "fairway_finder", "help", "me", "moderator",
-        "null", "official", "root", "staff", "support", "system", "undefined"
+        "null", "official", "parsec", "parsec_golf", "parsecgolf", "root", "staff", "support", "system", "undefined"
     };
 
     // 3–20 chars of a-z 0-9 _ . — starts with a letter or digit, no "..", no trailing period.

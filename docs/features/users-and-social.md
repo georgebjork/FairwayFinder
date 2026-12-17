@@ -80,7 +80,7 @@ Details that matter:
 - **The email comes from the invite, never the request.** `RegisterRequest` has no email field. This is what ties an account to the address that was invited. Because of this, registration also sets `EmailConfirmed = true`; receiving the link proves the address.
 - **The invite is validated twice**: once for the app to show the email, and again inside `/register`. Claiming happens after the user is created. `ClaimInviteAsync` re-checks validity, but registration does not fail if the claim returns false, and nothing wraps user creation and claim in one transaction. The unique email constraint on Identity is what stops a second account for the same invite.
 - **Profile creation is best effort.** A failure is logged and registration still succeeds; `GetOrCreateProfileAsync` creates the profile lazily on the next `/api/profile` call. Creating it up front makes the new golfer searchable immediately.
-- **Deep link.** `Invites:RegistrationUrlBase` sets the link base (code default `https://fairwayfinder.pro/register`; appsettings use `https://api.fairwayfinder.pro/register`). The API serves `/.well-known/apple-app-site-association` with `applinks` for `/register*` and `/reset-password*`, and a static landing page at `GET /register` for people without the app. `Invites:AppInstallUrl` (a TestFlight link) is added to the email and the landing page.
+- **Deep link.** `Invites:RegistrationUrlBase` sets the link base (default `https://api.parsecgolf.com/register`). The API serves `/.well-known/apple-app-site-association` with `applinks` for `/register*` and `/reset-password*`, and a static landing page at `GET /register` for people without the app. `Invites:AppInstallUrl` (a TestFlight link) is added to the email and the landing page.
 - **Resend** (`ResendInviteAsync`, admin console only) rolls `ExpiresOn` forward 14 days and mails the **same code**, so an older copy of the link keeps working. Claimed or revoked invites cannot be resent. If the email fails, the extended expiry is kept and the error is reported.
 - **Revoke** soft-deletes the invite.
 - **Email failure on create** leaves the invite row in place and returns an error, so the admin can use Resend.
@@ -216,7 +216,7 @@ sequenceDiagram
 - **Token encoding.** Identity's token is base64url-encoded for the query string and decoded on redemption.
 - **Admin path.** `SendResetLinkAsAdminAsync(userId, adminId)` reports problems (missing user, no email, unconfirmed email, send failure) because the admin can act on them, and logs which admin sent it.
 - **Cross-host tokens.** The admin console mints tokens that the API must decrypt. Reset tokens are Data Protection payloads, so `RegisterFeatureServices` (`src/FairwayFinder.Features/ServiceRegistration.cs`) persists the key ring to Postgres (`data_protection_key`) and pins `SetApplicationName("FairwayFinder")`. Changing that name invalidates every outstanding reset link and admin cookie. `PasswordResetServiceTests` checks both conditions.
-- `Auth:PasswordResetUrlBase` sets the link base (default `https://api.fairwayfinder.pro/reset-password`). The API serves the landing page at `GET /reset-password`.
+- `Auth:PasswordResetUrlBase` sets the link base (default `https://api.parsecgolf.com/reset-password`). The API serves the landing page at `GET /reset-password`.
 
 ## Refresh tokens
 

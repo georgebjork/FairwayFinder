@@ -59,6 +59,10 @@ describes, update that doc in the same change.
 
 ## Architecture Overview
 
+The product is **Parsec Golf** (`parsecgolf.com`). It was renamed from FairwayFinder, and the code keeps the old name
+on purpose. Use "Parsec Golf" in anything a user can see: UI text, emails, web pages, push messages. Don't rename
+namespaces, the bundle ID, the Data Protection application name or JWT settings; see `docs/README.md`.
+
 Golf stat tracker built on ASP.NET Core 11.0 and PostgreSQL. The architecture follows a straightforward **Service → EF Core** pattern. Services own all business logic and data access.
 
 There are two hosts and they have very different jobs:
@@ -78,7 +82,7 @@ There is no public-facing web UI. Don't add end-user features to the admin conso
 | **FairwayFinder.Data** | EF Core DbContext, entity configurations, migrations |
 | **FairwayFinder.Identity** | ASP.NET Core Identity user/role types. The password policy is configured in each host (`Api/Program.cs`, `Admin/Startup/AuthenticationConfiguration.cs`); keep the two identical |
 | **FairwayFinder.Agents** | LLM agent integration with OpenAI and Claude factories (`ScorecardScoresReaderAgent` for scorecard OCR). **Currently unreferenced** — kept for a future API-side scorecard scan feature |
-| **FairwayFinder.Landing** | Static marketing site for fairwayfinder.pro: Razor components rendered to HTML at build time, hosted as a DigitalOcean App Platform static site. References no other project |
+| **FairwayFinder.Landing** | Static marketing site for parsecgolf.com: Razor components rendered to HTML at build time, hosted as a DigitalOcean App Platform static site. References no other project |
 | **FairwayFinder.Shared** | Shared settings/models |
 | **FairwayFinder.ServiceDefaults** | Aspire service defaults (telemetry, health checks) shared by Admin and Api |
 | **FairwayFinder.AppHost** | .NET Aspire orchestration for local dev |

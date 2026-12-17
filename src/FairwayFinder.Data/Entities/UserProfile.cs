@@ -11,7 +11,7 @@ public class UserProfile : IAuditable
     public Guid PublicIdentifier { get; set; }
 
     /// <summary>
-    /// Master switch for the public stats page at <c>fairwayfinder.pro/golf/{PublicSlug}</c>.
+    /// Master switch for the public stats page at <c>parsecgolf.com/golf/{PublicSlug}</c>.
     /// Off by default: nothing about a golfer is public until they opt in.
     /// </summary>
     public bool IsPublic { get; set; }

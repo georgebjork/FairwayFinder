@@ -10,7 +10,7 @@ public class UserProfileResponse
     public Guid PublicIdentifier { get; set; }
     public bool IsPublic { get; set; }
 
-    /// <summary>The public stats page is <c>fairwayfinder.pro/golf/{PublicSlug}</c>. Null until first made public.</summary>
+    /// <summary>The public stats page is <c>parsecgolf.com/golf/{PublicSlug}</c>. Null until first made public.</summary>
     public string? PublicSlug { get; set; }
     public bool ShowStrokesGained { get; set; }
     public bool ShowRecentRounds { get; set; }

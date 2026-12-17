@@ -49,5 +49,5 @@ public static class ProfileFormat
 
     public static string Description(PublicProfile p) =>
         $"{p.DisplayName}'s golf stats: {Summary(p)} · {p.Headline.RoundsThisYear} rounds in {p.GeneratedOn.Year}. " +
-        "Tracked hole by hole with FairwayFinder.";
+        $"Tracked hole by hole with {Site.Name}.";
 }

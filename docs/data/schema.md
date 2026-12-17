@@ -140,7 +140,7 @@ erDiagram
 
 ### Identity, social and devices
 
-`AspNetUsers` is shown with the columns FairwayFinder adds; the other `AspNet*` tables are the stock ASP.NET Core Identity schema. Dotted lines are user-id columns with no foreign key.
+`AspNetUsers` is shown with the columns Parsec Golf adds; the other `AspNet*` tables are the stock ASP.NET Core Identity schema. Dotted lines are user-id columns with no foreign key.
 
 ```mermaid
 erDiagram
@@ -406,7 +406,7 @@ Stock ASP.NET Core Identity schema (`AspNetUsers`, `AspNetRoles`, `AspNetUserRol
 
 ### `user_profile` (`UserProfile`)
 
-Public-facing profile handle per user: `user_id`, `public_identifier uuid`, `is_public` (default false). `is_public` is also the master switch for the public stats page at `fairwayfinder.pro/golf/{public_slug}` ([public profile](../features/public-profile.md)):
+Public-facing profile handle per user: `user_id`, `public_identifier uuid`, `is_public` (default false). `is_public` is also the master switch for the public stats page at `parsecgolf.com/golf/{public_slug}` ([public profile](../features/public-profile.md)):
 
 | Column | Meaning |
 |---|---|
@@ -481,7 +481,7 @@ Maps a GolfCourseAPI course id (`api_course_id int`) to a local `course`. No aud
 
 ### TGTR maps (`tgtr_course_map`, `tgtr_teebox_map`, `tgtr_round_map`, `tgtr_player_map`)
 
-Link ids in the external TGTR system to local rows so the transfer tool (`TgtrTransferService`) can be re-run without duplicating data. `tgtr_teebox_map` also stores `tgtr_course_id`. `tgtr_player_map.user_id` maps a TGTR player to a FairwayFinder user (no FK). Only convention FK indexes exist; uniqueness of the external ids is not enforced by the database.
+Link ids in the external TGTR system to local rows so the transfer tool (`TgtrTransferService`) can be re-run without duplicating data. `tgtr_teebox_map` also stores `tgtr_course_id`. `tgtr_player_map.user_id` maps a TGTR player to a Parsec Golf user (no FK). Only convention FK indexes exist; uniqueness of the external ids is not enforced by the database.
 
 ## Logs database (`LogDbContext`)
 

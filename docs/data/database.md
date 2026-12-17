@@ -1,6 +1,6 @@
 # Database
 
-FairwayFinder stores everything in PostgreSQL through EF Core, split across two databases with one `DbContext` each. This page covers how the contexts are set up, the conventions every table follows (naming, audit stamps, soft deletes, dates), how concurrency is handled with unique indexes, and how to add a migration. For the table-by-table reference see [schema.md](schema.md).
+Parsec Golf stores everything in PostgreSQL through EF Core, split across two databases with one `DbContext` each. This page covers how the contexts are set up, the conventions every table follows (naming, audit stamps, soft deletes, dates), how concurrency is handled with unique indexes, and how to add a migration. For the table-by-table reference see [schema.md](schema.md).
 
 ## Two databases, two contexts
 

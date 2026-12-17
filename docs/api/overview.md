@@ -226,7 +226,7 @@ The hash covers the whole response on purpose: a host changing a course handicap
 `AddOpenApi` with `BearerSecuritySchemeTransformer` (`src/FairwayFinder.Api/OpenApi/`) adds an HTTP bearer scheme named `Bearer` and applies it as a document-wide security requirement. In Development only, `Program.cs` maps:
 
 - `/openapi/v1.json` (`MapOpenApi`)
-- `/scalar`, a Scalar API reference (title "FairwayFinder API") with C# `HttpClient` as the default snippet
+- `/scalar`, a Scalar API reference (title "Parsec Golf API") with C# `HttpClient` as the default snippet
 
 Paste the `accessToken` from `/api/auth/login` into Scalar's auth panel. The three public web routes are `.ExcludeFromDescription()`. Route groups add a tag per file (`Auth`, `Rounds`, ...). Only the deprecated `POST /api/rounds` has a `WithSummary`.
 
@@ -254,7 +254,7 @@ These are the only hosted services in the API. The GolfCourseAPI import job is r
 
 ## Public web surface
 
-`fairwayfinder.pro` used to serve a Blazor web app. What is left of it is three anonymous routes mapped at the end of `Program.cs`, all `.ExcludeFromDescription()` and excluded from request logging:
+The product's domain used to serve a Blazor web app. What is left of it is three anonymous routes mapped at the end of `Program.cs`, all `.ExcludeFromDescription()` and excluded from request logging:
 
 | Route | Response | Purpose |
 |---|---|---|

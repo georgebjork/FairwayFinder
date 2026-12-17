@@ -33,7 +33,7 @@ public class UserInvitationService : IUserInvitationService
         _emailSender = emailSender;
         _logger = logger;
         _registrationUrlBase = configuration["Invites:RegistrationUrlBase"]
-            ?? "https://fairwayfinder.pro/register";
+            ?? "https://api.parsecgolf.com/register";
         // Optional: a TestFlight/App Store link offered to recipients who don't have the app yet.
         // Override via appsettings or the Invites__AppInstallUrl environment variable.
         _appInstallUrl = configuration["Invites:AppInstallUrl"];

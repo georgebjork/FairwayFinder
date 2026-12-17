@@ -25,6 +25,7 @@ public class PublicSlugRulesTests
     [InlineData("George")]
     [InlineData("admin")]
     [InlineData("badge")]
+    [InlineData("parsec-golf")]
     public void Rejects_everything_else(string slug)
     {
         Assert.NotNull(PublicSlugRules.Validate(slug));

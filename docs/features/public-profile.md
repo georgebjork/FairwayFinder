@@ -1,6 +1,6 @@
 # Public profile
 
-A golfer can publish a read-only stats page at `https://fairwayfinder.pro/golf/{slug}/`, meant for a
+A golfer can publish a read-only stats page at `https://parsecgolf.com/golf/{slug}/`, meant for a
 "See my golf stats" link on LinkedIn, a resume or a portfolio. It is opt-in, has per-section privacy
 toggles, and counts only completed rounds that aren't excluded from stats, like every other stat.
 
@@ -102,7 +102,7 @@ variables are set (App Platform: set them on the static site component, scope **
 
 | Variable | Example |
 |---|---|
-| `PUBLIC_PROFILE_API_URL` | `https://api.fairwayfinder.pro` |
+| `PUBLIC_PROFILE_API_URL` | `https://api.parsecgolf.com` |
 | `PUBLIC_PROFILE_SLUGS` | `george` (comma-separated) |
 
 Locally they come from appsettings instead (below). With either blank, the site builds without profile pages. With them set, **any non-200 fails the build**.
@@ -113,7 +113,7 @@ For each slug it writes:
 
 | File | What |
 |---|---|
-| `golf/{slug}/index.html` | `Pages/ProfilePage.razor`: stat strip (handicap estimate, scoring average, rounds this year, best round), scoring trend over the last 20 18-hole rounds, strokes-gained diverging bars, scoring-distribution donut, recent rounds, and a "Built with FairwayFinder" footer. Every chart is inline SVG or CSS rendered at build time, with no JavaScript |
+| `golf/{slug}/index.html` | `Pages/ProfilePage.razor`: stat strip (handicap estimate, scoring average, rounds this year, best round), scoring trend over the last 20 18-hole rounds, strokes-gained diverging bars, scoring-distribution donut, recent rounds, and a "Built with Parsec Golf" footer. Every chart is inline SVG or CSS rendered at build time, with no JavaScript |
 | `golf/{slug}/rounds/{key}/index.html` | `Pages/RoundPage.razor`: one page per round the profile links to (the recent rounds and the best round). Header with score, putts, fairways and greens, then the card as one admin-style table (`Components/Scorecard.razor`) with fairway/GIR/putts/up-and-down rows when tracked, the score-mark legend, and that round's strokes gained |
 | `golf/{slug}/badge.svg` | `Profiles/BadgeSvg.cs`: a shields-style badge, "⛳ golf \| 8.4 HCP · 79.2 avg" |
 | `golf/{slug}/card.png` | `Profiles/OgCardRenderer.cs`: the 1200×630 `og:image` that LinkedIn, Slack and iMessage show. Rendered with SkiaSharp |
@@ -128,7 +128,7 @@ explicitly. Without it every label would render as nothing.
 **Embedding the badge** in a README or portfolio:
 
 ```markdown
-[![Golf stats](https://fairwayfinder.pro/golf/george/badge.svg)](https://fairwayfinder.pro/golf/george/)
+[![Golf stats](https://parsecgolf.com/golf/george/badge.svg)](https://parsecgolf.com/golf/george/)
 ```
 
 ### Locally

@@ -45,6 +45,7 @@ public class UsernameRulesTests
     {
         Assert.Equal("That username is reserved.", UsernameRules.Validate("admin"));
         Assert.Equal("That username is reserved.", UsernameRules.Validate("fairwayfinder"));
+        Assert.Equal("That username is reserved.", UsernameRules.Validate("parsecgolf"));
     }
 
     [Theory]
