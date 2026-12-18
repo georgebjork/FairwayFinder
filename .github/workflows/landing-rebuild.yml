@@ -29,5 +29,5 @@ jobs:
       # build, the generator would never run, and the stats would never change. --wait makes this
       # job fail when the build does (e.g. the API is down), while App Platform keeps serving the
       # previous deploy.
-      - name: Redeploy fairwayfinder-landing
+      - name: Redeploy parsec-static
         run: doctl apps create-deployment "${{ secrets.LANDING_APP_ID }}" --force-rebuild --wait
