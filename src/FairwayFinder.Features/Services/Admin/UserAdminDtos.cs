@@ -17,7 +17,7 @@ public class UserAdminDto
     public bool IsEmailConfirmed { get; set; }
     public bool IsSearchHidden { get; set; }
 
-    /// <summary>Public stats page settings (fairwayfinder.pro/golf/{Slug}).</summary>
+    /// <summary>Public stats page settings (parsecgolf.com/golf/{Slug}).</summary>
     public PublicProfileSettingsRequest PublicProfile { get; set; } = new();
     public DateTime CreatedOn { get; set; }
 }

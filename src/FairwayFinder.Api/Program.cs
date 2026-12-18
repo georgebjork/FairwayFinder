@@ -163,7 +163,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference(options =>
     {
         options
-            .WithTitle("FairwayFinder API")
+            .WithTitle("Parsec Golf API")
             .WithTheme(ScalarTheme.BluePlanet)
             .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
     });
@@ -192,11 +192,12 @@ app.MapDeviceEndpoints();
 app.MapAdminInviteEndpoints();
 
 // ── Public web surface ──────────────────────────────────────
-// fairwayfinder.pro points here now that the Blazor web app is gone. These two endpoints are
-// all that is left of it: the Apple association file and a landing page for invite links.
+// What is left of the old Blazor web app, served on api.parsecgolf.com (and api.fairwayfinder.pro,
+// for links already sent and older app builds): the Apple association file and a landing page for
+// invite and reset links.
 
-// webcredentials: lets credentials saved for fairwayfinder.pro surface on the iOS login screen.
-// applinks: routes invitation links (https://fairwayfinder.pro/register?code=...) and password
+// webcredentials: lets credentials saved for parsecgolf.com surface on the iOS login screen.
+// applinks: routes invitation links (https://api.parsecgolf.com/register?code=...) and password
 // reset links straight into the app when it's installed.
 app.MapGet("/.well-known/apple-app-site-association", () =>
 {
@@ -219,7 +220,7 @@ app.Run();
 static string BuildAppLandingPage(string? appInstallUrl)
 {
     var action = string.IsNullOrWhiteSpace(appInstallUrl)
-        ? "<p>Install the FairwayFinder app, then open this link again from your device.</p>"
+        ? "<p>Install the Parsec Golf app, then open this link again from your device.</p>"
         : $"""<p><a class="cta" href="{appInstallUrl}">Get the app</a></p>""";
 
     return $$"""
@@ -228,7 +229,7 @@ static string BuildAppLandingPage(string? appInstallUrl)
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>FairwayFinder</title>
+          <title>Parsec Golf</title>
           <style>
             :root { color-scheme: dark; }
             body { margin: 0; min-height: 100vh; display: grid; place-items: center;
@@ -243,8 +244,8 @@ static string BuildAppLandingPage(string? appInstallUrl)
         </head>
         <body>
           <main>
-            <h1>FairwayFinder</h1>
-            <p>This link opens in the FairwayFinder app.</p>
+            <h1>Parsec Golf</h1>
+            <p>This link opens in the Parsec Golf app.</p>
             {{action}}
           </main>
         </body>

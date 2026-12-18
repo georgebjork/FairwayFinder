@@ -49,7 +49,7 @@ public static class ProfileEndpoints
         })
         .AddEndpointFilter<ValidationFilter<UpdateUsernameRequest>>();
 
-        // Public stats page settings (fairwayfinder.pro/golf/{slug}). A blank slug keeps the current
+        // Public stats page settings (parsecgolf.com/golf/{slug}). A blank slug keeps the current
         // one, or derives one from the username the first time the profile goes public.
         group.MapPut("/public", async (
             UpdatePublicProfileRequest request, HttpContext ctx, IProfileService profileService) =>

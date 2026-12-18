@@ -31,7 +31,7 @@ public class EndpointAuthorizationConventionTests(ApiFactory factory) : ApiTestB
         "GET /register",
         "GET /reset-password",
         // Opt-in public golf stats page. The Landing site's build fetches it to bake
-        // fairwayfinder.pro/golf/{slug}; 404s alike for private and unknown slugs; own rate limit.
+        // parsecgolf.com/golf/{slug}; 404s alike for private and unknown slugs; own rate limit.
         "GET /api/public/profiles/{slug}",
     ];
 

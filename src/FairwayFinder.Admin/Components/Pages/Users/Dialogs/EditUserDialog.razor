@@ -61,7 +61,7 @@
         <RadzenStack Gap="0.75rem">
             <RadzenText TextStyle="TextStyle.Overline" style="color: var(--rz-text-secondary-color);" class="rz-m-0">Public stats page</RadzenText>
 
-            @SwitchRow("Public", "Publishes their stats at fairwayfinder.pro/golf/{link} on the next landing build.",
+            @SwitchRow("Public", "Publishes their stats at parsecgolf.com/golf/{link} on the next landing build.",
                 () => _model.IsPublic, v => _model.IsPublic = v)
 
             <RadzenFormField Text="Profile link">
@@ -71,8 +71,8 @@
                 <Helper>
                     @if (!string.IsNullOrWhiteSpace(User.PublicProfile.Slug))
                     {
-                        <RadzenLink Path="@($"https://fairwayfinder.pro/golf/{User.PublicProfile.Slug}/")" Target="_blank"
-                                    Text="@($"fairwayfinder.pro/golf/{User.PublicProfile.Slug}")" />
+                        <RadzenLink Path="@($"https://parsecgolf.com/golf/{User.PublicProfile.Slug}/")" Target="_blank"
+                                    Text="@($"parsecgolf.com/golf/{User.PublicProfile.Slug}")" />
                     }
                     else
                     {

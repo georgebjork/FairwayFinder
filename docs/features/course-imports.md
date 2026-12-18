@@ -142,7 +142,7 @@ The importer writes `Teebox` rows directly, not through `CourseService`, so some
 
 ## TGTR transfer
 
-TGTR is the golfer's previous stat tracker. The transfer pulls all of one TGTR player's rounds over HTTP and writes them as completed local rounds for a mapped FairwayFinder user. It does not create courses or teeboxes; those must already exist locally (for example from the GolfCourseAPI import).
+TGTR is the golfer's previous stat tracker. The transfer pulls all of one TGTR player's rounds over HTTP and writes them as completed local rounds for a mapped Parsec Golf user. It does not create courses or teeboxes; those must already exist locally (for example from the GolfCourseAPI import).
 
 ### Mapping tables
 

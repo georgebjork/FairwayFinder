@@ -218,7 +218,7 @@ Requires the `Admin` role; a golfer gets 403. The admin console has its own invi
 
 ## Public profile (`Endpoints/PublicProfileEndpoints.cs`)
 
-The group is `AllowAnonymous()` and `RequireRateLimiting(PublicProfilePolicy)`. Its consumer is the Landing site's build, which bakes each page into `fairwayfinder.pro/golf/{slug}` ([../features/public-profile.md](../features/public-profile.md)).
+The group is `AllowAnonymous()` and `RequireRateLimiting(PublicProfilePolicy)`. Its consumer is the Landing site's build, which bakes each page into `parsecgolf.com/golf/{slug}` ([../features/public-profile.md](../features/public-profile.md)).
 
 | Method + route | Request | Response | Status codes | Calls |
 |---|---|---|---|---|

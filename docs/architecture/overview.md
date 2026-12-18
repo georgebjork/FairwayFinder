@@ -1,6 +1,6 @@
 # Architecture overview
 
-FairwayFinder is a golf stat tracker with two ASP.NET Core 10 hosts over one PostgreSQL server: a JWT-secured REST API that the iOS app uses, and an internal Blazor Server admin console. Both share a single domain layer (`FairwayFinder.Features`) that talks to EF Core directly, with no repository layer in between.
+Parsec Golf is a golf stat tracker with two ASP.NET Core 10 hosts over one PostgreSQL server: a JWT-secured REST API that the iOS app uses, and an internal Blazor Server admin console. Both share a single domain layer (`FairwayFinder.Features`) that talks to EF Core directly, with no repository layer in between.
 
 ## System context
 
@@ -10,7 +10,7 @@ flowchart LR
     browser["Admin's browser"]
     web["Invite / reset link<br/>opened without the app"]
 
-    subgraph hosts["FairwayFinder hosts"]
+    subgraph hosts["Parsec Golf hosts"]
         api["FairwayFinder.Api<br/>Minimal APIs, JWT"]
         admin["FairwayFinder.Admin<br/>Blazor Server, cookie auth"]
     end
@@ -54,7 +54,7 @@ flowchart LR
 
 ## The two hosts
 
-**`FairwayFinder.Api`** is the only end-user surface. The iOS app calls `/api/*` endpoints with a bearer JWT (short-lived access token plus refresh tokens). It also serves the little that is left of the old public website: `/.well-known/apple-app-site-association` and two static landing pages, `/register` and `/reset-password`, for invite and reset links opened on a device without the app. In production `api.fairwayfinder.pro` is the host for those links. See [API overview](../api/overview.md).
+**`FairwayFinder.Api`** is the only end-user surface. The iOS app calls `/api/*` endpoints with a bearer JWT (short-lived access token plus refresh tokens). It also serves the little that is left of the old public website: `/.well-known/apple-app-site-association` and two static landing pages, `/register` and `/reset-password`, for invite and reset links opened on a device without the app. In production `api.parsecgolf.com` is the host for those links. See [API overview](../api/overview.md).
 
 **`FairwayFinder.Admin`** is an internal Blazor Server console (Radzen components, interactive server rendering). Every page requires the `Admin` role through the `AdminOnly` policy. It covers user management, invites, course and teebox data entry, cross-user round inspection and repair, stats and strokes-gained diagnostics, request and app logs, health, and the import tools. It also owns the database lifecycle: it applies EF migrations for both databases and seeds roles and the seed admin user on startup, and it runs the `app_log` retention purge. End-user features do not belong here. See [Admin console](../admin/console.md).
 

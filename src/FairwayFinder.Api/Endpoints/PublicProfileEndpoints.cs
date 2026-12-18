@@ -6,7 +6,7 @@ namespace FairwayFinder.Api.Endpoints;
 
 /// <summary>
 /// The only anonymous data the API serves: a golfer's opt-in public stats page. Its consumer is the
-/// Landing site's build, which bakes each page into <c>fairwayfinder.pro/golf/{slug}</c>.
+/// Landing site's build, which bakes each page into <c>parsecgolf.com/golf/{slug}</c>.
 /// </summary>
 public static class PublicProfileEndpoints
 {

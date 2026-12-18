@@ -13,7 +13,7 @@ public class ResendEmailSender : IEmailSender
     private readonly IResend _resend;
     private readonly ILogger<ResendEmailSender> _logger;
 
-    private const string FromAddress = "noreply@fairwayfinder.pro";
+    private const string FromAddress = "Parsec Golf <noreply@parsecgolf.com>";
 
     public ResendEmailSender(IOptions<ResendSettings> settings, ILogger<ResendEmailSender> logger)
     {
@@ -26,9 +26,9 @@ public class ResendEmailSender : IEmailSender
         var message = new EmailMessage
         {
             From = FromAddress,
-            Subject = "Confirm your FairwayFinder account",
+            Subject = "Confirm your Parsec Golf account",
             HtmlBody = $"""
-                <h2>Welcome to FairwayFinder!</h2>
+                <h2>Welcome to Parsec Golf!</h2>
                 <p>Please confirm your email address by clicking the link below:</p>
                 <p><a href="{confirmationLink}">Confirm Email</a></p>
                 <p>If you didn't create an account, you can safely ignore this email.</p>
@@ -44,7 +44,7 @@ public class ResendEmailSender : IEmailSender
         var message = new EmailMessage
         {
             From = FromAddress,
-            Subject = "Reset your FairwayFinder password",
+            Subject = "Reset your Parsec Golf password",
             HtmlBody = $"""
                 <h2>Password Reset</h2>
                 <p>Click the link below to reset your password:</p>
@@ -57,7 +57,7 @@ public class ResendEmailSender : IEmailSender
         await SendAsync(message, FairwayFinderDiagnostics.TagValues.EmailKindPasswordReset);
     }
 
-    // FairwayFinder is distributed through Apple's TestFlight beta program, so new
+    // Parsec Golf is distributed through Apple's TestFlight beta program, so new
     // users must install TestFlight before they can install the app itself.
     private const string TestFlightInstallUrl = "https://apps.apple.com/app/testflight/id899247664";
 
@@ -68,22 +68,22 @@ public class ResendEmailSender : IEmailSender
         // Otherwise fall back to just the invitation link.
         var body = string.IsNullOrWhiteSpace(appInstallUrl)
             ? $"""
-                <h2>You've been invited to FairwayFinder!</h2>
-                <p>You've been invited to create a FairwayFinder account. Tap the link below on your iPhone to get started:</p>
+                <h2>You've been invited to Parsec Golf!</h2>
+                <p>You've been invited to create a Parsec Golf account. Tap the link below on your iPhone to get started:</p>
                 <p><a href="{registrationLink}">Accept your invitation</a></p>
                 <p>This invitation will expire soon. If you weren't expecting this, you can safely ignore this email.</p>
                 """
             : $"""
-                <h2>You've been invited to FairwayFinder!</h2>
-                <p>FairwayFinder is currently in beta, so it's delivered through Apple's free <strong>TestFlight</strong> app. Open this email on your iPhone and follow these three steps to get started:</p>
+                <h2>You've been invited to Parsec Golf!</h2>
+                <p>Parsec Golf is currently in beta, so it's delivered through Apple's free <strong>TestFlight</strong> app. Open this email on your iPhone and follow these three steps to get started:</p>
                 <ol>
                     <li>
                         <p><strong>Install TestFlight.</strong> TestFlight is Apple's official app for trying beta apps. Tap the button below to install it from the App Store (it's free), then come back to this email.</p>
                         <p><a href="{TestFlightInstallUrl}">Step 1: Install TestFlight</a></p>
                     </li>
                     <li>
-                        <p><strong>Install FairwayFinder.</strong> Once TestFlight is installed, tap the button below. TestFlight will open and let you install FairwayFinder.</p>
-                        <p><a href="{appInstallUrl}">Step 2: Install FairwayFinder</a></p>
+                        <p><strong>Install Parsec Golf.</strong> Once TestFlight is installed, tap the button below. TestFlight will open and let you install Parsec Golf.</p>
+                        <p><a href="{appInstallUrl}">Step 2: Install Parsec Golf</a></p>
                     </li>
                     <li>
                         <p><strong>Create your account.</strong> After the app is installed, tap the button below to accept your invitation and finish registering.</p>
@@ -96,7 +96,7 @@ public class ResendEmailSender : IEmailSender
         var message = new EmailMessage
         {
             From = FromAddress,
-            Subject = "You're invited to FairwayFinder",
+            Subject = "You're invited to Parsec Golf",
             HtmlBody = body
         };
         message.To.Add(toEmail);

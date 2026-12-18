@@ -1,6 +1,6 @@
 # Getting started
 
-How to get FairwayFinder building, running and tested on a developer machine. The short version: install the .NET 11 SDK and Docker, set a handful of secrets, and run the Aspire AppHost.
+How to get Parsec Golf building, running and tested on a developer machine. The short version: install the .NET 11 SDK and Docker, set a handful of secrets, and run the Aspire AppHost.
 
 ## Prerequisites
 

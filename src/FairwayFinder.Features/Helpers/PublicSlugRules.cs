@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace FairwayFinder.Features.Helpers;
 
 /// <summary>
-/// What a public profile slug may look like (<c>fairwayfinder.pro/golf/{slug}</c>). Pure, so the
+/// What a public profile slug may look like (<c>parsecgolf.com/golf/{slug}</c>). Pure, so the
 /// service, the API and the tests agree. Slugs are stored lowercase, which is what makes the unique
 /// index on <c>user_profile.public_slug</c> case-insensitive.
 /// </summary>
@@ -13,11 +13,11 @@ public static partial class PublicSlugRules
     public const int MaxLength = 30;
 
     /// <summary>
-    /// The username reserved list, plus names that would collide with files the Landing site writes
-    /// beside each profile page.
+    /// The username reserved list, plus the hyphenated brand name and names that would collide with
+    /// files the Landing site writes beside each profile page.
     /// </summary>
     public static readonly IReadOnlySet<string> Reserved = new HashSet<string>(
-        UsernameRules.Reserved.Concat(["badge", "card", "golf", "index"]), StringComparer.Ordinal);
+        UsernameRules.Reserved.Concat(["badge", "card", "golf", "index", "parsec-golf"]), StringComparer.Ordinal);
 
     // 3–30 chars of a-z 0-9 and single hyphens; starts and ends with a letter or digit.
     [GeneratedRegex(@"^(?=.{3,30}$)[a-z0-9]+(?:-[a-z0-9]+)*$")]

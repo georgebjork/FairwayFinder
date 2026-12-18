@@ -104,7 +104,7 @@ The round push fires once, when the round is completed, never at start or per ho
 | Environment | Implementation | Behaviour |
 |---|---|---|
 | Development | `DevEmailSender` (`Services/Email/DevEmailSender.cs`) | Logs the recipient and link at Information with a `[DEV EMAIL]` prefix. Nothing is sent. Copy the link from the console to test a flow. |
-| Anything else | `ResendEmailSender` (`Services/Email/ResendEmailSender.cs`) | Sends through the Resend SDK with the `Resend:ApiKey` setting, from `noreply@fairwayfinder.pro`. Both `Program.cs` files refuse to start outside Development when the key is blank, so a missing key shows up at deploy rather than on the first invite or reset. |
+| Anything else | `ResendEmailSender` (`Services/Email/ResendEmailSender.cs`) | Sends through the Resend SDK with the `Resend:ApiKey` setting, from `Parsec Golf <noreply@parsecgolf.com>`. Both `Program.cs` files refuse to start outside Development when the key is blank, so a missing key shows up at deploy rather than on the first invite or reset. |
 
 Integration tests replace the sender with `RecordingEmailSender`, which keeps sent emails so a test can read the invite or reset link from `Email`.
 

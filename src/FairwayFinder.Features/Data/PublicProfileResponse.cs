@@ -2,7 +2,7 @@ namespace FairwayFinder.Features.Data;
 
 /// <summary>
 /// A golfer's opt-in public stats page, as served anonymously by <c>GET /api/public/profiles/{slug}</c>
-/// and baked into <c>fairwayfinder.pro/golf/{slug}</c> by the Landing build.
+/// and baked into <c>parsecgolf.com/golf/{slug}</c> by the Landing build.
 /// </summary>
 /// <remarks>
 /// Anonymous, so it carries nothing that identifies the account: no user id, email, username or

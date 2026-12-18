@@ -46,7 +46,7 @@ public static class OgCardRenderer
         using var mutedPaint = new SKPaint { Color = TextMuted, IsAntialias = true };
 
         canvas.DrawText(profile.DisplayName, Margin, 228, SKTextAlign.Left, nameFont, textPaint);
-        canvas.DrawText($"Golf stats · fairwayfinder.pro/golf/{profile.Slug}", Margin, 276, SKTextAlign.Left, subFont, mutedPaint);
+        canvas.DrawText($"Golf stats · {Site.Domain}/golf/{profile.Slug}", Margin, 276, SKTextAlign.Left, subFont, mutedPaint);
 
         var stats = Headline(profile);
         var columnWidth = (Width - Margin * 2) / stats.Count;

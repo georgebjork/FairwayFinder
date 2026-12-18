@@ -35,7 +35,7 @@ public class PasswordResetService : IPasswordResetService
         // /reset-password landing page, so the link opens the app when it's installed and explains
         // itself when it isn't. Override with Auth__PasswordResetUrlBase.
         _resetUrlBase = configuration["Auth:PasswordResetUrlBase"]
-                        ?? "https://api.fairwayfinder.pro/reset-password";
+                        ?? "https://api.parsecgolf.com/reset-password";
     }
 
     public async Task SendResetLinkAsync(string email)
